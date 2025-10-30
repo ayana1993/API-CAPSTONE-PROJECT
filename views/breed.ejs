@@ -1,0 +1,16 @@
+<%- include("partials/header.ejs")%>
+<div class="container">
+  <h1>🐕 <%= breed.toUpperCase() %> 🐕</h1>
+  <img src="<%= imageUrl %>" alt="<%= breed %>" class="dog-image" />
+
+  <div class="btn-group">
+    <form action="/breed" method="POST" style="display: inline">
+      <!-- When you click the button, this form sends a POST request to the /breed route again —
+along with a hidden field containing the same breed name -->
+      <input type="hidden" name="breed" value="<%= breed %>" />
+      <button type="submit" class="btn">Show Another <%= breed %></button>
+    </form>
+    <a href="/breeds"><button class="btn">Back to Breeds</button></a>
+    <a href="/"><button class="btn">Back Home</button></a>
+  </div>
+</div>

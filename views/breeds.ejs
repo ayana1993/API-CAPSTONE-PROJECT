@@ -1,0 +1,19 @@
+<%- include("partials/header.ejs")%>
+<div class="container">
+  <h1>🐩 Choose a Dog Breed</h1>
+  <p>Select a breed to see a random image!</p>
+
+  <form action="/breed" method="POST">
+    <select name="breed">
+      <% breeds.forEach(breed => { %>
+      <option value="<%= breed %>"><%= breed %></option>
+      <% }) %>
+    </select>
+    <br />
+    <button type="submit" class="btn">Show Dog</button>
+  </form>
+
+  <div class="btn-group">
+    <a href="/"><button class="btn">Back Home</button></a>
+  </div>
+</div>
